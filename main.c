@@ -92,10 +92,92 @@ int main()
                     printf("Dodano dostawe.\n");
                 }
             case 2:
-                pokazRejestr(lista)
-        }
+                pokazRejestr(lista);
+            case 3:
+                int numer;
+                struct Dostawa *znaleziona;
+                numer = wczytajLiczbe("Podaj numer dostawy: ");
+                znaleziona = znajdzDostawe(lista, numer);
+                if (znaleziona == NULL)
+                {
+                    printf("Nie znaleziono takiej dostawy!!\n");
+                }
+                else
+                {
+                    pokazDostawe(znaleziona);
+                }
+            case 4:
+                int numer;
+                int opcja;
+                struct Dostawa *dostawa;
+                char tekst[MAX_PACZKA + 2];
+                numer = wczytajLiczbe("Podaj numer dostawy: ");
+                dostawa = znajdzDostawe(lista, numer);
+                if (dostawa == NULL)
+                {
+                    printf("Nie znaleziono takiej dostawy\n");
+                    continue;
+                }
+                printf("1 Zmien nazwe bazy\n");
+                printf("2 Zmien srodek transportu\n");
+                printf("3 Dodaj paczke\n");
+                opcja = wczytajLiczbe("Wybierz opcje: ");
+                switch(opcja)
+                {
+                    case 1:
+                        if (wczytajTekst("Podaj nowa nazwe bazy: ", tekst, sizeof(tekst)) == 1 && strlen(tekst) <= MAX_BAZA)
+                        {
+                            strcpy(dostawa->baza, tekst);
+                            printf("Zmieniono nazwe bazy.\n");
+                        }
+                        else
+                        {
+                            printf("Niepoprawna nazwa bazy.\n");
+                        }
+                    case 2:
+                        int transport;
+                        printf("1 - samolot, 2 - statek, 3 - pojazd ladowy\n");
+                        transport = wczytajLiczbe("Wybierz transport: ");
+                        if (transport >= SAMOLOT && transport <= POJAZD_LADOWY)
+                        {
+                            dostawa->transport = transport;
+                            printf("Zmieniono srodek transportu\n");
+                        }
+                        else
+                        {
+                            printf("Niepoprawny srodek transportu\n");
+                        }
+                    case 3:
+                        if (wczytajTekst("Podaj opis paczki: ", tekst, sizeof(tekst)) == 1)
+                        {
+                            if (strlen(tekst) > MAX_PACZKA)
+                            {
+                                printf("Opis paczki jest za dlugi\n");
+                            }
+                            else if (dodajPaczkê(dostawa, tekst) == 1)
+                            {
+                                printf("Dodano paczke\n");
+                            }
+                            else
+                            {
+                                printf("Nie udalo sie dodac paczki\n");
+                            }
+                        }
+                        else
+                        {
+                            printf("Niepoprawny opis paczki\n");
+                        }
+                    default:
+                        printf("Nie ma tkiaej opcji\n")
+                }
+            case 5:
 
+            default:
+                printf("Nie ma takiej opcji\n")
+
+        }
     }
 }
+
     return 0;
 }
